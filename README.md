@@ -99,22 +99,22 @@ This assignment has three sections:
 Each question depends on one or more of these ideas. Part of the work is
 deciding which.
 
-| Idea                                                                                                                                                                                                                              | Lesson |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| A single leading underscore, as in `self._capacity`, tells another programmer that this attribute is not part of the class's public interface. It prevents nothing. It is a message, and Python does not enforce it.              | 2.3    |
-| A `@property` makes a method readable like an attribute: `station.capacity`, with no parentheses. The caller cannot tell the difference, which is why an attribute can become a property without changing the code that reads it. | 2.3    |
-| A setter runs whenever anything assigns to that name on an instance, including code inside the setter itself. It is the one place a rule about the value belongs.                                                                 | 2.3    |
-| Raise `ValueError` to refuse a value, and raise it **before** storing anything, so a refused assignment leaves the old value exactly as it was.                                                                                   | 2.3    |
-| A property with a getter and no setter cannot be assigned to. That is how you make a value that is always computed and never stored.                                                                                              | 2.3    |
+| Idea                                                                                                                                                                                                                                   | Lesson |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| A single leading underscore, as in `self._capacity`, tells another programmer that this attribute is not part of the class's public interface. It prevents nothing. It is a message, and Python does not enforce it.                   | 2.3    |
+| A `@property` makes a method readable like an attribute: `station.capacity`, with no parentheses. The caller cannot tell the difference, which is why an attribute can become a property without changing the code that reads it.      | 2.3    |
+| A setter runs whenever anything assigns to that name on an instance, including code inside the setter itself. It is the one place a rule about the value belongs.                                                                      | 2.3    |
+| Raise `ValueError` to refuse a value, and raise it **before** storing anything, so a refused assignment leaves the old value exactly as it was.                                                                                        | 2.3    |
+| A property with a getter and no setter cannot be assigned to. That is how you make a value that is always computed and never stored.                                                                                                   | 2.3    |
 | A refusal makes two promises, so it needs two tests: one that the wrong value raises `ValueError`, and one that the stored value is unchanged afterwards. A setter that stores before it checks keeps the first and breaks the second. | 2.3    |
-| A value assigned in the class body, written in capitals by convention, belongs to the class and is shared by every instance. Read it through the class name, so the value appears once.                                           | 2.4    |
-| A subclass inherits the parent's methods, so it can use them without rewriting them. Writing `class ElectricBike(Bike):` is the whole mechanism.                                                                                  | 2.4    |
-| Inheriting does **not** run the parent's `__init__`. A subclass that writes its own `__init__` replaces the parent's and must call `super().__init__(...)` itself.                                                                | 2.4    |
-| Overriding means defining a method the parent already has. `super().method()` calls the parent's version, so the subclass can extend an answer instead of replacing it.                                                           | 2.4    |
-| Inheritance is for "is a". Composition — holding another object as an attribute — is for "has a". A ride is not a kind of bike, so `Ride` holds a `Bike`.                                                                         | 2.4    |
-| Two subclasses that differ only by a stored value should be one class that takes that value as an argument. A subclass is for different behavior, not for different data.                                                         | 2.4    |
-| `obj.__dict__` lists the attributes stored on one object. A property is defined on the class, so it does not appear there, but the non-public attribute the property reads does.                                                  | 2.4    |
-| When two subclasses override the same method, give each subclass its own test that makes the same call and asserts the result that subclass should give, so a failing test names the subclass that broke.                         | 2.4    |
+| A value assigned in the class body, written in capitals by convention, belongs to the class and is shared by every instance. Read it through the class name, so the value appears once.                                                | 2.4    |
+| A subclass inherits the parent's methods, so it can use them without rewriting them. Writing `class ElectricBike(Bike):` is the whole mechanism.                                                                                       | 2.4    |
+| Inheriting does **not** run the parent's `__init__`. A subclass that writes its own `__init__` replaces the parent's and must call `super().__init__(...)` itself.                                                                     | 2.4    |
+| Overriding means defining a method the parent already has. `super().method()` calls the parent's version, so the subclass can extend an answer instead of replacing it.                                                                | 2.4    |
+| Inheritance is for "is a". Composition — holding another object as an attribute — is for "has a". A ride is not a kind of bike, so `Ride` holds a `Bike`.                                                                              | 2.4    |
+| Two subclasses that differ only by a stored value should be one class that takes that value as an argument. A subclass is for different behavior, not for different data.                                                              | 2.4    |
+| `obj.__dict__` lists the attributes stored on one object. A property is defined on the class, so it does not appear there, but the non-public attribute the property reads does.                                                       | 2.4    |
+| When two subclasses override the same method, give each subclass its own test that makes the same call and asserts the result that subclass should give, so a failing test names the subclass that broke.                              | 2.4    |
 
 </details>
 
@@ -386,9 +386,9 @@ Your `Station` from Question 1 refuses a capacity below 1, and that refusal make
 
 Write two pytest tests that answer the questions "does a station refuse a capacity below 1?" and "does a refused capacity leave the old capacity in place?" Write them in `my_tests/test_capacity_refusal.py`, which already imports `pytest` and `Station` and names both tests for you.
 
-| Write                                                          | Does                                                                                                                                      |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `test_a_capacity_below_one_is_refused()`                       | Makes a `Station`, assigns it a capacity below 1, and uses `pytest.raises(ValueError)` to check that the assignment raises a `ValueError` |
+| Write                                                         | Does                                                                                                                                      |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `test_a_capacity_below_one_is_refused()`                      | Makes a `Station`, assigns it a capacity below 1, and uses `pytest.raises(ValueError)` to check that the assignment raises a `ValueError` |
 | `test_a_refused_capacity_leaves_the_stored_value_unchanged()` | Makes a `Station`, assigns it a capacity below 1 inside `pytest.raises(ValueError)`, and asserts that its capacity is the starting one    |
 
 Run your tests with:
